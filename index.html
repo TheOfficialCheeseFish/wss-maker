@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WSS Server Creator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background: #35424a;
+            color: #ffffff;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #35424a;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4a5866;
+        }
+
+        #messages {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 150px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Advanced WSS Server Creator</h1>
+    </header>
+    
+    <main>
+        <section>
+            <h2>Create Your WSS Server</h2>
+            <form id="serverForm">
+                <label for="serverName">Server Name:</label>
+                <input type="text" id="serverName" name="serverName" required>
+                
+                <label for="port">Port:</label>
+                <input type="number" id="port" name="port" value="443" required>
+                
+                <label for="secure">Use SSL:</label>
+                <input type="checkbox" id="secure" name="secure" checked>
+                
+                <button type="submit">Create Server</button>
+            </form>
+        </section>
+
+        <section id="messageArea">
+            <h2>Messages</h2>
+            <div id="messages"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 WSS Server Creator. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('serverForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            const serverName = document.getElementById('serverName').value;
+            const port = document.getElementById('port').value;
+            const useSSL = document.getElementById('secure').checked;
+
+            const messageArea = document.getElementById('messages');
+            messageArea.innerHTML += `<p>Creating server: ${serverName} on port ${port} with SSL: ${useSSL}</p>`;
+
+            // Here you would normally create the server using your back-end logic
+            // For now, we'll just simulate a server creation
+            setTimeout(() => {
+                messageArea.innerHTML += `<p>Server ${serverName} created successfully!</p>`;
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
